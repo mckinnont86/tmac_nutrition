@@ -31,8 +31,7 @@
   .phase-tabs button { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.9rem;
     font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; min-height: 36px; }
   .phase-tabs button[aria-selected="true"] { background: rgba(201,149,44,0.15); border-color: var(--accent); color: var(--accent); }
-  .phase-tabs button:focus-visible, .log-form button:focus-visible, .log-form input:focus-visible, .log-form select:focus-visible,
-  .log-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .phase-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .phase-panel[hidden] { display: none; }
   .interval-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0 0.25rem; }
   .interval-table th, .interval-table td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); }
@@ -42,22 +41,6 @@
   .card p, .card li { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
   .card ul { padding-left: 1.1rem; margin-top: 0.3rem; }
   .card strong { color: var(--text); font-weight: 600; }
-  .log-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; align-items: end; }
-  .log-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em;
-    text-transform: uppercase; color: var(--muted); }
-  .log-form input, .log-form select { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.5rem 0.6rem; font: inherit; font-size: 1rem; min-height: 42px; width: 100%; }
-  .log-form .wide { grid-column: 1 / -1; }
-  .log-form button { background: var(--accent); color: #111; border: 0; border-radius: 8px; padding: 0.6rem 1rem; font: inherit;
-    font-weight: 700; cursor: pointer; min-height: 42px; }
-  .log-list { list-style: none; margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
-  .log-list li { display: flex; gap: 0.75rem; align-items: center; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
-    padding: 0.55rem 0.75rem; font-size: 0.85rem; }
-  .log-list .log-date { color: var(--muted); min-width: 5.5rem; }
-  .log-list .log-what { flex: 1; }
-  .log-list .log-what small { display: block; color: var(--muted); font-size: 0.75rem; }
-  .log-del { background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; min-width: 36px; min-height: 36px; }
-  .log-empty { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
   .interval-table { table-layout: fixed; }
   .interval-table td, .interval-table th { overflow-wrap: anywhere; }
   @media (max-width: 480px) {
@@ -80,9 +63,8 @@
       <a href="#daily">Daily</a>
       <a href="#sessions">Sessions</a>
       <a href="#lift2">Lift Day 2</a>
-      <a href="#build">12-Week Build</a>
+      <a href="#build">The Build</a>
       <a href="#guardrails">Guardrails</a>
-      <a href="#log">Log</a>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
@@ -132,7 +114,7 @@
       <div class="day-card" data-day="2">
         <div class="day-name">Tuesday</div>
         <div class="day-title">Treadmill Intervals</div>
-        <div class="day-body"><strong>30 min incline intervals</strong> for this phase (see 12-Week Build).</div>
+        <div class="day-body"><strong>30 min incline intervals</strong> for this phase (see The Build).</div>
       </div>
       <div class="day-card lift" data-day="3">
         <div class="day-name">Wednesday</div>
@@ -172,7 +154,7 @@
     </div>
     <div class="card">
       <h3>Incline intervals</h3>
-      <p>Still walking, never running. You alternate an <strong>easy</strong> stretch with a <strong>push</strong> stretch that's steeper or a bit brisker. In the push you should only manage short phrases. The 12-Week Build below gives the exact pattern for each phase.</p>
+      <p>Still walking, never running. You alternate an <strong>easy</strong> stretch with a <strong>push</strong> stretch that's steeper or a bit brisker. In the push you should only manage short phrases. The The Build below gives the exact pattern for each phase.</p>
     </div>
     <div class="card">
       <h3>Hill ladder (Saturday)</h3>
@@ -180,11 +162,11 @@
     </div>
     <div class="card">
       <h3>StairMaster</h3>
-      <p>Stand tall with a light touch on the rails (or none). Leaning on them takes away most of the work. Whole foot on each step, and push through the heel. First 3 minutes easy to warm up, last 2 minutes easy to cool off. Progress is the <strong>level</strong>, not the time: see the 12-Week Build. Use the same "full sentences / short phrases" talk test as the treadmill.</p>
+      <p>Stand tall with a light touch on the rails (or none). Leaning on them takes away most of the work. Whole foot on each step, and push through the heel. First 3 minutes easy to warm up, last 2 minutes easy to cool off. Progress is the <strong>level</strong>, not the time: see the The Build. Use the same "full sentences / short phrases" talk test as the treadmill.</p>
     </div>
     <div class="card">
       <h3>Snorkel swim</h3>
-      <p>Continuous easy laps with the snorkel so breathing isn't the limit. Count laps in the 30 minutes and log it. That count is your progress marker in the pool. Easy on the joints, a good balance to the incline days.</p>
+      <p>Continuous easy laps with the snorkel so breathing isn't the limit. Count laps in the 30 minutes and remember (or note) the number. That count is your progress marker in the pool. Easy on the joints, a good balance to the incline days.</p>
     </div>
     <div class="card" id="lift2">
       <h3>Lift Day 2 (Wednesday, on your own)</h3>
@@ -217,20 +199,20 @@
     </div>
   </section>
 
-  <!-- 12-WEEK BUILD -->
+  <!-- THE BUILD -->
   <section id="build">
     <div class="section-label">Long-Term Gains</div>
-    <h2 class="section-title">12-Week Build</h2>
-    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem;line-height:1.6;">Time never changes: always 30 minutes. Each phase makes those 30 minutes a little harder. Move up only when the current phase feels manageable for a full week and nothing hurts. Repeating a phase is normal.</p>
+    <h2 class="section-title">The Build</h2>
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem;line-height:1.6;">Time never changes: always 30 minutes. Each phase makes those 30 minutes a little harder. Each phase lasts <strong>at least 4 weeks</strong>. Move up only when the current phase feels manageable for a full week and nothing hurts. Staying longer or repeating a phase is normal: the phases go by how your body is doing, not the calendar.</p>
     <div class="phase-tabs" role="tablist" aria-label="Phases">
-      <button type="button" role="tab" id="tab-p1" aria-controls="p1" aria-selected="true">Weeks 1–4 · Base</button>
-      <button type="button" role="tab" id="tab-p2" aria-controls="p2" aria-selected="false" tabindex="-1">Weeks 5–8 · Build</button>
-      <button type="button" role="tab" id="tab-p3" aria-controls="p3" aria-selected="false" tabindex="-1">Weeks 9–12 · Push</button>
-      <button type="button" role="tab" id="tab-p4" aria-controls="p4" aria-selected="false" tabindex="-1">After 12 · Keep going</button>
+      <button type="button" role="tab" id="tab-p1" aria-controls="p1" aria-selected="true">Phase 1 · Base</button>
+      <button type="button" role="tab" id="tab-p2" aria-controls="p2" aria-selected="false" tabindex="-1">Phase 2 · Build</button>
+      <button type="button" role="tab" id="tab-p3" aria-controls="p3" aria-selected="false" tabindex="-1">Phase 3 · Push</button>
+      <button type="button" role="tab" id="tab-p4" aria-controls="p4" aria-selected="false" tabindex="-1">Phase 4 · Keep going</button>
     </div>
 
     <div class="phase-panel card" role="tabpanel" id="p1" aria-labelledby="tab-p1">
-      <h3>Weeks 1–4 · Base</h3>
+      <h3>Phase 1 · Base</h3>
       <p><strong>Steady:</strong> 3.0 mph · 12%. <strong>Swim:</strong> easy, count laps.</p>
       <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
         <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
@@ -240,11 +222,11 @@
         <tr><td>Cool-down</td><td>2 min</td><td>2.8 mph · 6%</td></tr>
       </tbody></table>
       <p>Goal of this phase: build the daily habit and let your calves and Achilles get used to daily incline.</p>
-      <p><strong>StairMaster:</strong> 3 min easy + 25 min steady at a level where you can still talk in sentences (often around 5–6) + 2 min easy = 30 min. Note the level in the log.</p>
+      <p><strong>StairMaster:</strong> 3 min easy + 25 min steady at a level where you can still talk in sentences (often around 5–6) + 2 min easy = 30 min. Remember the level so you can beat it.</p>
     </div>
 
     <div class="phase-panel card" role="tabpanel" id="p2" aria-labelledby="tab-p2" hidden>
-      <h3>Weeks 5–8 · Build</h3>
+      <h3>Phase 2 · Build</h3>
       <p><strong>Steady:</strong> 3.1 mph · 12%. <strong>Swim:</strong> every 5 minutes, do one faster length, then back to easy.</p>
       <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
         <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
@@ -257,7 +239,7 @@
     </div>
 
     <div class="phase-panel card" role="tabpanel" id="p3" aria-labelledby="tab-p3" hidden>
-      <h3>Weeks 9–12 · Push</h3>
+      <h3>Phase 3 · Push</h3>
       <p><strong>Steady:</strong> 3.2 mph · 12%. <strong>Swim:</strong> one faster length every 3 minutes.</p>
       <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
         <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
@@ -270,9 +252,9 @@
     </div>
 
     <div class="phase-panel card" role="tabpanel" id="p4" aria-labelledby="tab-p4" hidden>
-      <h3>After week 12 · Keep going</h3>
-      <p>Keep 30 minutes a day. Every 4 weeks, pick <strong>one</strong> thing to nudge: +0.1 mph on steady days, +1% on the push, or +1 StairMaster level. One change at a time. Stop at 3.5 mph (still a walk) and 15% (most treadmills' max); from there, progress with the StairMaster level, swim laps and your lifts. If a week feels flat or your legs are heavy, drop back a phase for a week. Steady progress over months beats a hard few weeks.</p>
-      <p style="margin-top:0.5rem">Every 4 weeks, re-test: a steady walk at your current setting. Same speed and incline should feel easier, and your average heart rate should be lower. Note it in the log.</p>
+      <h3>Phase 4 · Keep going</h3>
+      <p>Keep 30 minutes a day, as long as you like. Every 4 weeks or so, pick <strong>one</strong> thing to nudge: +0.1 mph on steady days, +1% on the push, or +1 StairMaster level. One change at a time. Stop at 3.5 mph (still a walk) and 15% (most treadmills' max); from there, progress with the StairMaster level, swim laps and your lifts. If a week feels flat or your legs are heavy, drop back a phase for a week. Steady progress over months beats a hard few weeks.</p>
+      <p style="margin-top:0.5rem">Every 4 weeks or so, re-test: a steady walk at your current setting. Same speed and incline should feel easier, and your Garmin should show a lower average heart rate.</p>
     </div>
   </section>
 
@@ -288,41 +270,6 @@
     </div>
   </section>
 
-  <!-- LOG -->
-  <section id="log">
-    <div class="section-label">Track It</div>
-    <h2 class="section-title">Cardio Log</h2>
-    <div class="macro-row">
-      <div class="macro-card"><div class="macro-label">Cardio This Week</div><div class="macro-val protein" id="logWeek">0</div><div class="macro-sub">minutes (Sun–Sat)</div></div>
-      <div class="macro-card"><div class="macro-label">Streak</div><div class="macro-val carbs" id="logStreak">0</div><div class="macro-sub">cardio days in a row</div></div>
-      <div class="macro-card"><div class="macro-label">Sessions</div><div class="macro-val fat" id="logTotal">0</div><div class="macro-sub">logged so far</div></div>
-    </div>
-    <div class="card" style="margin-top:1rem">
-      <form class="log-form" id="logForm" autocomplete="off">
-        <label>Date <input type="date" id="logDate" required></label>
-        <label>Session
-          <select id="logType">
-            <option>Steady incline</option>
-            <option>Intervals</option>
-            <option>Hill ladder</option>
-            <option>Easy walk</option>
-            <option>StairMaster</option>
-            <option>Swim</option>
-            <option>Lift + walk</option>
-            <option>Push-ups + core</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Minutes <input type="number" id="logMin" min="1" max="300" value="30" inputmode="numeric" required></label>
-        <label>Avg HR <input type="number" id="logHr" min="40" max="220" inputmode="numeric" placeholder="optional"></label>
-        <label class="wide">Settings or laps <input type="text" id="logNote" maxlength="80" placeholder="e.g. 3.0 mph · 12%, level 6, or 24 laps"></label>
-        <button type="submit" class="wide">Log session</button>
-      </form>
-      <ul class="log-list" id="logList" aria-live="polite"></ul>
-      <p class="log-empty" id="logEmpty">No sessions logged yet. Yesterday's 30 min at 3.0 mph · 12% is a good first entry.</p>
-      <p class="tracker-note" id="logSaveNote">Saved only in this browser on this device.</p>
-    </div>
-  </section>
 
 </div>
 
@@ -370,66 +317,6 @@
   const showLunge = () => { document.getElementById('lungeTip').textContent = LUNGE_TIPS[lunge.value]; };
   lunge.addEventListener('change', () => { try { localStorage.setItem('tmactrain.lunge', lunge.value); } catch (e) {} showLunge(); });
   showLunge();
-
-  // ── CARDIO LOG (saved only in this browser) ──
-  const LKEY = 'tmactrain.log';
-  let memLog = null;
-  const loadLog = () => { if (memLog) return memLog; try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch (e) { return []; } };
-  const saveLog = l => { try { localStorage.setItem(LKEY, JSON.stringify(l)); return true; } catch (e) { memLog = l; return false; } };
-  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const pretty = s => parseYmd(s).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-
-  function renderLog() {
-    const log = loadLog().slice().sort((a, b) => b.date.localeCompare(a.date) || b.t - a.t);
-    const list = document.getElementById('logList');
-    list.textContent = '';
-    log.slice(0, 30).forEach(e => {
-      const li = document.createElement('li');
-      const d = document.createElement('span'); d.className = 'log-date'; d.textContent = pretty(e.date);
-      const w = document.createElement('span'); w.className = 'log-what';
-      w.textContent = `${e.type} · ${e.min} min` + (e.hr ? ` · ${e.hr} bpm` : '');
-      if (e.note) { const s = document.createElement('small'); s.textContent = e.note; w.appendChild(s); }
-      const x = document.createElement('button'); x.type = 'button'; x.className = 'log-del'; x.textContent = '✕';
-      x.setAttribute('aria-label', `Delete ${e.type} on ${pretty(e.date)}`);
-      x.addEventListener('click', () => { saveLog(loadLog().filter(y => y.t !== e.t)); renderLog(); });
-      li.append(d, w, x); list.appendChild(li);
-    });
-    document.getElementById('logEmpty').hidden = log.length > 0;
-    // this week (Sun–Sat) minutes
-    const now = new Date(); const sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-    const NOT_CARDIO = new Set(['Push-ups + core']);
-    const cardio = log.filter(e => !NOT_CARDIO.has(e.type));
-    const nextSun = new Date(sun); nextSun.setDate(sun.getDate() + 7);
-    const weekMin = cardio.filter(e => { const d = parseYmd(e.date); return d >= sun && d < nextSun; }).reduce((a, e) => a + (+e.min || 0), 0);
-    document.getElementById('logWeek').textContent = weekMin;
-    // streak: consecutive days with a session, counting back from today (or yesterday if today isn't logged yet)
-    const days = new Set(cardio.map(e => e.date));
-    let streak = 0; const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
-    while (days.has(ymd(d))) { streak++; d.setDate(d.getDate() - 1); }
-    document.getElementById('logStreak').textContent = streak;
-    document.getElementById('logTotal').textContent = log.length;
-  }
-
-  document.getElementById('logDate').value = ymd(new Date());
-  document.getElementById('logDate').max = ymd(new Date());
-  document.getElementById('logForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const entry = {
-      t: Date.now(),
-      date: document.getElementById('logDate').value || ymd(new Date()),
-      type: document.getElementById('logType').value,
-      min: Math.max(1, Math.min(300, parseInt(document.getElementById('logMin').value, 10) || 30)),
-      hr: parseInt(document.getElementById('logHr').value, 10) || null,
-      note: document.getElementById('logNote').value.trim().slice(0, 80),
-    };
-    const ok = saveLog(loadLog().concat(entry));
-    document.getElementById('logNote').value = ''; document.getElementById('logHr').value = '';
-    renderLog();
-    if (!ok) document.getElementById('logSaveNote').textContent = 'Not saved: this browser blocks saving (e.g. private mode). Entries last until you close the page.';
-  });
-  renderLog();
 </script>
 <script src="site.js"></script>
 </body>
