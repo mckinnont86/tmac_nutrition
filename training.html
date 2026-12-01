@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline';">
+<title>T-Mac Training 2026</title>
+<meta name="description" content="Personal nutrition plan.">
+<meta name="theme-color" content="#0f1117">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f1117'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='34' text-anchor='middle' fill='%23C9952C'%3ETM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* training page extras (rest of the look comes from style.css) */
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.75rem; }
+  .day-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 12px; padding: 1rem 1.1rem; }
+  .day-card.swim { border-left-color: var(--accent2); }
+  .day-card.lift { border-left-color: var(--amber); }
+  .day-card.easy { border-left-color: var(--green); }
+  .day-card.today { box-shadow: 0 0 0 2px var(--accent); }
+  .day-name { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .day-card.today .day-name::after { content: ' · Today'; color: var(--accent); }
+  .day-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 800; margin: 0.2rem 0 0.3rem; }
+  .day-body { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+  .day-body strong { color: var(--text); font-weight: 600; }
+  .phase-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+  .phase-tabs button { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.9rem;
+    font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; min-height: 36px; }
+  .phase-tabs button[aria-selected="true"] { background: rgba(201,149,44,0.15); border-color: var(--accent); color: var(--accent); }
+  .phase-tabs button:focus-visible, .log-form button:focus-visible, .log-form input:focus-visible, .log-form select:focus-visible,
+  .log-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .phase-panel[hidden] { display: none; }
+  .interval-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0 0.25rem; }
+  .interval-table th, .interval-table td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); }
+  .interval-table th { font-size: 0.75rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 0.75rem; }
+  .card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 0.35rem; }
+  .card p, .card li { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .card ul { padding-left: 1.1rem; margin-top: 0.3rem; }
+  .card strong { color: var(--text); font-weight: 600; }
+  .log-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.6rem; align-items: end; }
+  .log-form label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.07em;
+    text-transform: uppercase; color: var(--muted); }
+  .log-form input, .log-form select { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.5rem 0.6rem; font: inherit; font-size: 1rem; min-height: 42px; width: 100%; }
+  .log-form .wide { grid-column: 1 / -1; }
+  .log-form button { background: var(--accent); color: #111; border: 0; border-radius: 8px; padding: 0.6rem 1rem; font: inherit;
+    font-weight: 700; cursor: pointer; min-height: 42px; }
+  .log-list { list-style: none; margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .log-list li { display: flex; gap: 0.75rem; align-items: center; background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.55rem 0.75rem; font-size: 0.85rem; }
+  .log-list .log-date { color: var(--muted); min-width: 5.5rem; }
+  .log-list .log-what { flex: 1; }
+  .log-list .log-what small { display: block; color: var(--muted); font-size: 0.75rem; }
+  .log-del { background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; min-width: 36px; min-height: 36px; }
+  .log-empty { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
+  .interval-table { table-layout: fixed; }
+  .interval-table td, .interval-table th { overflow-wrap: anywhere; }
+  @media (max-width: 480px) {
+    .interval-table th, .interval-table td { padding: 0.4rem 0.3rem; font-size: 0.8rem; }
+    .card { padding: 0.9rem 0.8rem; }
+  }
+  .lunge-label { display: block; margin-bottom: 0.3rem; }
+  .lunge-pick { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.5rem;
+    font: inherit; font-size: 0.85rem; min-height: 36px; max-width: 100%; }
+  .lunge-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <div class="nav-inner">
+    <div class="nav-logo">T-Mac Training 2026</div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-page">← Nutrition</a>
+      <a href="#week">This Week</a>
+      <a href="#daily">Daily</a>
+      <a href="#sessions">Sessions</a>
+      <a href="#lift2">Lift Day 2</a>
+      <a href="#build">12-Week Build</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#log">Log</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Fixed background elements -->
+<div id="fixed-glow"></div>
+<svg id="fixed-treeline" aria-hidden="true" focusable="false" viewBox="0 0 1440 120" preserveAspectRatio="none" style="height:28vh;max-height:260px;" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 80 L40 80 L40 55 L65 55 L65 40 L88 40 L88 55 L110 55 L110 32 L135 32 L135 58 L158 58 L158 42 L182 42 L182 52 L206 52 L206 30 L228 30 L228 50 L254 50 L254 38 L278 38 L278 50 L304 50 L304 28 L328 28 L328 48 L354 48 L354 58 L378 58 L378 38 L404 38 L404 52 L430 52 L430 28 L456 28 L456 45 L482 45 L482 55 L508 55 L508 38 L534 38 L534 50 L560 50 L560 30 L586 30 L586 48 L612 48 L612 38 L638 38 L638 52 L665 52 L665 30 L690 30 L690 45 L718 45 L718 58 L744 58 L744 38 L770 38 L770 52 L798 52 L798 30 L824 30 L824 48 L850 48 L850 40 L876 40 L876 55 L904 55 L904 32 L930 32 L930 50 L958 50 L958 42 L984 42 L984 52 L1010 52 L1010 28 L1036 28 L1036 48 L1062 48 L1062 38 L1088 38 L1088 55 L1114 55 L1114 30 L1140 30 L1140 50 L1166 50 L1166 40 L1192 40 L1192 55 L1218 55 L1218 35 L1244 35 L1244 52 L1270 52 L1270 42 L1296 42 L1296 58 L1322 58 L1322 38 L1348 38 L1348 50 L1374 50 L1374 45 L1400 45 L1400 60 L1440 60 L1440 120 L0 120 Z" fill="#0c0d17"/>
+</svg>
+<img id="fixed-runner" alt="" aria-hidden="true" src="runner.png">
+
+
+<!-- HERO -->
+<div class="hero" style="position:relative;z-index:1;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3rem 1.5rem 2rem;background:transparent;">
+  <div class="hero-eyebrow">T-Mac · Training Plan · 2026</div>
+  <h1>Fit at <span>40</span></h1>
+  <p class="hero-sub">30 minutes of cardio every day. Lift Sundays with Grady and Wednesdays on your own. Push-ups and core daily. No running. Built for the long haul, not a quick fix.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-val">30</div><div class="stat-label">Min / Day</div></div>
+    <div class="stat"><div class="stat-val">7</div><div class="stat-label">Days / Week</div></div>
+    <div class="stat"><div class="stat-val">2</div><div class="stat-label">Swim Days</div></div>
+    <div class="stat"><div class="stat-val">2</div><div class="stat-label">Lift Days</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- WEEK -->
+  <section id="week">
+    <div class="section-label">The Rhythm</div>
+    <h2 class="section-title">This Week</h2>
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1.25rem;line-height:1.6;">Every day is 30 minutes. What changes is how hard those 30 minutes are. Swim Monday and Friday, StairMaster on Saturday. Lift days are Sunday (with Grady) and Wednesday (on your own), three days apart so your body recovers in between.</p>
+    <div class="week-grid" id="weekGrid">
+      <div class="day-card lift" data-day="0">
+        <div class="day-name">Sunday</div>
+        <div class="day-title">Lift with Grady + Walk</div>
+        <div class="day-body"><strong>Lift</strong> with Grady, then <strong>30 min steady incline walk</strong> (after the lift or later in the day).</div>
+      </div>
+      <div class="day-card swim" data-day="1">
+        <div class="day-name">Monday</div>
+        <div class="day-title">Swim</div>
+        <div class="day-body"><strong>30 min snorkel swim</strong>, easy continuous laps (count them). No pool today? Do <strong>30 min StairMaster</strong> instead.</div>
+      </div>
+      <div class="day-card" data-day="2">
+        <div class="day-name">Tuesday</div>
+        <div class="day-title">Treadmill Intervals</div>
+        <div class="day-body"><strong>30 min incline intervals</strong> for this phase (see 12-Week Build).</div>
+      </div>
+      <div class="day-card lift" data-day="3">
+        <div class="day-name">Wednesday</div>
+        <div class="day-title">Your Lift + Easy Walk</div>
+        <div class="day-body"><strong>Lift Day 2</strong> on your own (about 50 min, see below), plus <strong>30 min easy walk</strong>: 3.0 mph at 8–10%.</div>
+      </div>
+      <div class="day-card easy" data-day="4">
+        <div class="day-name">Thursday</div>
+        <div class="day-title">Easy Walk</div>
+        <div class="day-body"><strong>30 min easy walk</strong>: 3.0 mph at 8–10% incline. The rest-and-recover day in the food plan, so keep it light.</div>
+      </div>
+      <div class="day-card swim" data-day="5">
+        <div class="day-name">Friday</div>
+        <div class="day-title">Swim</div>
+        <div class="day-body"><strong>30 min snorkel swim</strong>. Try to beat Monday's lap count. No pool today? Do <strong>30 min StairMaster</strong> instead.</div>
+      </div>
+      <div class="day-card" data-day="6">
+        <div class="day-name">Saturday</div>
+        <div class="day-title">StairMaster</div>
+        <div class="day-body"><strong>30 min StairMaster</strong> for this phase. Want a change? Swap in the treadmill <strong>hill ladder</strong>.</div>
+      </div>
+    </div>
+    <div class="card" id="daily" style="margin-top:0.75rem">
+      <h3>Every day: 50 push-ups + 50 core</h3>
+      <p><strong>Push-ups:</strong> 50 total, split into sets you can do with good form, e.g. 5 × 10 spread through the day. Stop each set a couple of reps before your form breaks (hips sagging, elbows flaring). Too many at first? Do them with hands on a bench or counter, then lower the height over the weeks. On Wednesday, do them after the lift.</p>
+      <p style="margin-top:0.4rem"><strong>Core:</strong> 50 reps of crunches, dead bugs or bicycle crunches (rotate them), plus a 30–45 sec plank. These are easier on the lower back than 50 full sit-ups every day. Core work builds strength; the food plan and cardio are what take the belly fat off.</p>
+    </div>
+  </section>
+
+  <!-- SESSIONS -->
+  <section id="sessions">
+    <div class="section-label">How To Do Each One</div>
+    <h2 class="section-title">The Sessions</h2>
+    <div class="card">
+      <h3>Steady incline walk</h3>
+      <p>Your starting point: <strong>3.0 mph at 12% for 30 min</strong>. Breathing harder but you could still talk in full sentences. First 3 minutes at a lower incline (6–8%) to warm up your calves, last 2 minutes back down to cool off. Hands off the rails: holding on takes away much of the work.</p>
+    </div>
+    <div class="card">
+      <h3>Incline intervals</h3>
+      <p>Still walking, never running. You alternate an <strong>easy</strong> stretch with a <strong>push</strong> stretch that's steeper or a bit brisker. In the push you should only manage short phrases. The 12-Week Build below gives the exact pattern for each phase.</p>
+    </div>
+    <div class="card">
+      <h3>Hill ladder (Saturday)</h3>
+      <p>3 min warm-up at 8%, then go up 1% every 2 minutes from 10% to 15%, then back down 1% every 2 minutes to 10%, then a 5 min cool-down at 6%. Keep 3.0 mph the whole way (3 + 12 + 10 + 5 = 30 min). Changing every 2 minutes makes 30 minutes go fast.</p>
+    </div>
+    <div class="card">
+      <h3>StairMaster</h3>
+      <p>Stand tall with a light touch on the rails (or none). Leaning on them takes away most of the work. Whole foot on each step, and push through the heel. First 3 minutes easy to warm up, last 2 minutes easy to cool off. Progress is the <strong>level</strong>, not the time: see the 12-Week Build. Use the same "full sentences / short phrases" talk test as the treadmill.</p>
+    </div>
+    <div class="card">
+      <h3>Snorkel swim</h3>
+      <p>Continuous easy laps with the snorkel so breathing isn't the limit. Count laps in the 30 minutes and log it. That count is your progress marker in the pool. Easy on the joints, a good balance to the incline days.</p>
+    </div>
+    <div class="card" id="lift2">
+      <h3>Lift Day 2 (Wednesday, on your own)</h3>
+      <p>Full body, about 50 minutes, to balance Sunday with Grady. Start each lift with 1–2 light warm-up sets. Pick weights you could lift 2 more times at the end of each set: hard, never to failure.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Swap / note</th></tr></thead><tbody>
+        <tr><td>Goblet squat</td><td>3 × 8–12</td><td>Leg press</td></tr>
+        <tr><td>Romanian deadlift (dumbbells)</td><td>3 × 8–12</td><td>Hip thrust or back extension</td></tr>
+        <tr><td><label for="lungePick" class="lunge-label">Lunges</label>
+          <select id="lungePick" class="lunge-pick">
+            <option value="reverse">Reverse</option>
+            <option value="walking">Walking</option>
+            <option value="split">Split squat</option>
+            <option value="stepup">Step-up</option>
+            <option value="lateral">Side lunge</option>
+          </select></td><td>3 × 8–10 each leg</td><td id="lungeTip">Easiest on the knees; best place to start.</td></tr>
+        <tr><td>Dumbbell bench press</td><td>3 × 8–12</td><td>Push-ups or machine chest press</td></tr>
+        <tr><td>One-arm dumbbell row</td><td>3 × 10–12 each side</td><td>Lat pulldown or seated cable row</td></tr>
+        <tr><td>Seated dumbbell shoulder press</td><td>2 × 8–12</td><td>Machine shoulder press</td></tr>
+        <tr><td>Farmer carry</td><td>3 × 40 yards</td><td>Plank 3 × 30–45 sec</td></tr>
+      </tbody></table>
+      <p><strong>How it progresses:</strong> when you hit the top of the rep range on every set with good form, go up the next small step in weight (about 5 lb) next week and start back at the bottom of the range. Same plan every week; only the weights move. That's how it builds over months without beating up your joints.</p>
+    </div>
+    <div class="card">
+      <h3>Beating treadmill boredom</h3>
+      <ul>
+        <li>Save a show or podcast for the treadmill only, so you look forward to it.</li>
+        <li>Change something every few minutes (intervals and the ladder do this for you).</li>
+        <li>Rotate: swap a treadmill day for the StairMaster or the hill ladder when it feels stale.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12-WEEK BUILD -->
+  <section id="build">
+    <div class="section-label">Long-Term Gains</div>
+    <h2 class="section-title">12-Week Build</h2>
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem;line-height:1.6;">Time never changes: always 30 minutes. Each phase makes those 30 minutes a little harder. Move up only when the current phase feels manageable for a full week and nothing hurts. Repeating a phase is normal.</p>
+    <div class="phase-tabs" role="tablist" aria-label="Phases">
+      <button type="button" role="tab" id="tab-p1" aria-controls="p1" aria-selected="true">Weeks 1–4 · Base</button>
+      <button type="button" role="tab" id="tab-p2" aria-controls="p2" aria-selected="false" tabindex="-1">Weeks 5–8 · Build</button>
+      <button type="button" role="tab" id="tab-p3" aria-controls="p3" aria-selected="false" tabindex="-1">Weeks 9–12 · Push</button>
+      <button type="button" role="tab" id="tab-p4" aria-controls="p4" aria-selected="false" tabindex="-1">After 12 · Keep going</button>
+    </div>
+
+    <div class="phase-panel card" role="tabpanel" id="p1" aria-labelledby="tab-p1">
+      <h3>Weeks 1–4 · Base</h3>
+      <p><strong>Steady:</strong> 3.0 mph · 12%. <strong>Swim:</strong> easy, count laps.</p>
+      <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
+        <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
+        <tr><td>Easy</td><td>3 min</td><td>3.0 mph · 12%</td></tr>
+        <tr><td>Push</td><td>2 min</td><td>3.0 mph · 14%</td></tr>
+        <tr><td>Repeat</td><td>easy + push × 5</td><td>= 25 min</td></tr>
+        <tr><td>Cool-down</td><td>2 min</td><td>2.8 mph · 6%</td></tr>
+      </tbody></table>
+      <p>Goal of this phase: build the daily habit and let your calves and Achilles get used to daily incline.</p>
+      <p><strong>StairMaster:</strong> steady at a level where you can still talk in sentences (often around 5–6). Note the level in the log.</p>
+    </div>
+
+    <div class="phase-panel card" role="tabpanel" id="p2" aria-labelledby="tab-p2" hidden>
+      <h3>Weeks 5–8 · Build</h3>
+      <p><strong>Steady:</strong> 3.1 mph · 12%. <strong>Swim:</strong> every 5 minutes, do one faster length, then back to easy.</p>
+      <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
+        <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
+        <tr><td>Easy</td><td>3 min</td><td>3.0 mph · 12%</td></tr>
+        <tr><td>Push</td><td>2 min</td><td>3.2 mph · 14%</td></tr>
+        <tr><td>Repeat</td><td>easy + push × 5</td><td>= 25 min</td></tr>
+        <tr><td>Cool-down</td><td>2 min</td><td>2.8 mph · 6%</td></tr>
+      </tbody></table>
+      <p><strong>StairMaster:</strong> 3 min warm-up, then 5 × (3 min at your steady level + 2 min two levels higher), 2 min cool-down.</p>
+    </div>
+
+    <div class="phase-panel card" role="tabpanel" id="p3" aria-labelledby="tab-p3" hidden>
+      <h3>Weeks 9–12 · Push</h3>
+      <p><strong>Steady:</strong> 3.2 mph · 12%. <strong>Swim:</strong> one faster length every 3 minutes.</p>
+      <table class="interval-table"><thead><tr><th>Intervals</th><th>Time</th><th>Setting</th></tr></thead><tbody>
+        <tr><td>Warm-up</td><td>3 min</td><td>3.0 mph · 8%</td></tr>
+        <tr><td>Easy</td><td>2 min</td><td>3.0 mph · 12%</td></tr>
+        <tr><td>Push</td><td>3 min</td><td>3.3 mph · 15%</td></tr>
+        <tr><td>Repeat</td><td>easy + push × 5</td><td>= 25 min</td></tr>
+        <tr><td>Cool-down</td><td>2 min</td><td>2.8 mph · 6%</td></tr>
+      </tbody></table>
+      <p><strong>StairMaster:</strong> 3 min warm-up, then 5 × (2 min at your steady level + 3 min three levels higher), 2 min cool-down.</p>
+    </div>
+
+    <div class="phase-panel card" role="tabpanel" id="p4" aria-labelledby="tab-p4" hidden>
+      <h3>After week 12 · Keep going</h3>
+      <p>Keep 30 minutes a day. Every 4 weeks, pick <strong>one</strong> thing to nudge: +0.1 mph on steady days, +1% on the push, or +1 StairMaster level. Never both at once. If a week feels flat or your legs are heavy, drop back a phase for a week. Steady progress over months beats a hard few weeks.</p>
+      <p style="margin-top:0.5rem">Every 4 weeks, re-test: a steady walk at your current setting. Same speed and incline should feel easier, and your average heart rate should be lower. Note it in the log.</p>
+    </div>
+  </section>
+
+  <!-- GUARDRAILS -->
+  <section id="guardrails">
+    <div class="section-label">Stay In It</div>
+    <h2 class="section-title">Guardrails</h2>
+    <div class="rules">
+      <div class="rule"><strong>Calves and Achilles first.</strong> Daily 12%+ incline loads the calves hard. Always warm up at a lower incline, and stretch calves after. Tightness that lasts into the next morning means use the easy-day settings until it clears.</div>
+      <div class="rule amber"><strong>Pain is a stop sign.</strong> Sharp or joint pain (knee, hip, back, shin) means stop that session and swap to a swim or an easy flat walk. Get anything that lasts more than a week checked.</div>
+      <div class="rule green"><strong>Easy days stay easy.</strong> Thursday and the steady walks should feel controlled. The work happens on interval and ladder days; recovery happens on the others.</div>
+      <div class="rule purple"><strong>Fuel and water.</strong> Cardio timing, the pre-cardio drink and training-day water targets are on the <a href="index.html#mealplan" style="color:var(--accent)">Nutrition page</a>.</div>
+    </div>
+  </section>
+
+  <!-- LOG -->
+  <section id="log">
+    <div class="section-label">Track It</div>
+    <h2 class="section-title">Cardio Log</h2>
+    <div class="macro-row">
+      <div class="macro-card"><div class="macro-label">This Week</div><div class="macro-val protein" id="logWeek">0</div><div class="macro-sub">minutes (Sun–Sat)</div></div>
+      <div class="macro-card"><div class="macro-label">Streak</div><div class="macro-val carbs" id="logStreak">0</div><div class="macro-sub">days in a row</div></div>
+      <div class="macro-card"><div class="macro-label">Sessions</div><div class="macro-val fat" id="logTotal">0</div><div class="macro-sub">logged so far</div></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <form class="log-form" id="logForm" autocomplete="off">
+        <label>Date <input type="date" id="logDate" required></label>
+        <label>Session
+          <select id="logType">
+            <option>Steady incline</option>
+            <option>Intervals</option>
+            <option>Hill ladder</option>
+            <option>Easy walk</option>
+            <option>StairMaster</option>
+            <option>Swim</option>
+            <option>Lift + walk</option>
+            <option>Push-ups + core</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Minutes <input type="number" id="logMin" min="1" max="300" value="30" inputmode="numeric" required></label>
+        <label>Avg HR <input type="number" id="logHr" min="40" max="220" inputmode="numeric" placeholder="optional"></label>
+        <label class="wide">Settings or laps <input type="text" id="logNote" maxlength="80" placeholder="e.g. 3.0 mph · 12%, level 6, or 24 laps"></label>
+        <button type="submit" class="wide">Log session</button>
+      </form>
+      <ul class="log-list" id="logList" aria-live="polite"></ul>
+      <p class="log-empty" id="logEmpty">No sessions logged yet. Yesterday's 30 min at 3.0 mph · 12% is a good first entry.</p>
+      <p class="tracker-note" id="logSaveNote">Saved only in this browser on this device.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  T-Mac Training Plan · Built December 2026 · 30 minutes, every day
+</footer>
+
+<script>
+  // Highlight today's card
+  const today = new Date().getDay();
+  const todayCard = document.querySelector(`.day-card[data-day="${today}"]`);
+  if (todayCard) todayCard.classList.add('today');
+
+  // Phase tabs (arrow keys move between them)
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(t, focus) {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', String(on));
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+    try { localStorage.setItem('tmactrain.phase', t.id); } catch (e) {}
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length], true);
+      if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length], true);
+    });
+  });
+  try { const saved = document.getElementById(localStorage.getItem('tmactrain.phase')); if (saved) selectTab(saved); } catch (e) {}
+
+  // Lunge version for Wednesday (your pick is remembered in this browser)
+  const LUNGE_TIPS = {
+    reverse: 'Easiest on the knees; best place to start.',
+    walking: 'Needs some floor space; adds balance work.',
+    split: 'Bulgarian split squat: back foot on a bench; hardest. Start with bodyweight.',
+    stepup: 'Knee-height box or bench; drive through the front heel.',
+    lateral: 'Side-to-side; works hips and inner thighs.',
+  };
+  const lunge = document.getElementById('lungePick');
+  try { const v = localStorage.getItem('tmactrain.lunge'); if (v && LUNGE_TIPS[v]) lunge.value = v; } catch (e) {}
+  const showLunge = () => { document.getElementById('lungeTip').textContent = LUNGE_TIPS[lunge.value]; };
+  lunge.addEventListener('change', () => { try { localStorage.setItem('tmactrain.lunge', lunge.value); } catch (e) {} showLunge(); });
+  showLunge();
+
+  // ── CARDIO LOG (saved only in this browser) ──
+  const LKEY = 'tmactrain.log';
+  let memLog = null;
+  const loadLog = () => { if (memLog) return memLog; try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch (e) { return []; } };
+  const saveLog = l => { try { localStorage.setItem(LKEY, JSON.stringify(l)); return true; } catch (e) { memLog = l; return false; } };
+  const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const parseYmd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const pretty = s => parseYmd(s).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+
+  function renderLog() {
+    const log = loadLog().slice().sort((a, b) => b.date.localeCompare(a.date) || b.t - a.t);
+    const list = document.getElementById('logList');
+    list.textContent = '';
+    log.slice(0, 30).forEach(e => {
+      const li = document.createElement('li');
+      const d = document.createElement('span'); d.className = 'log-date'; d.textContent = pretty(e.date);
+      const w = document.createElement('span'); w.className = 'log-what';
+      w.textContent = `${e.type} · ${e.min} min` + (e.hr ? ` · ${e.hr} bpm` : '');
+      if (e.note) { const s = document.createElement('small'); s.textContent = e.note; w.appendChild(s); }
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'log-del'; x.textContent = '✕';
+      x.setAttribute('aria-label', `Delete ${e.type} on ${pretty(e.date)}`);
+      x.addEventListener('click', () => { saveLog(loadLog().filter(y => y.t !== e.t)); renderLog(); });
+      li.append(d, w, x); list.appendChild(li);
+    });
+    document.getElementById('logEmpty').hidden = log.length > 0;
+    // this week (Sun–Sat) minutes
+    const now = new Date(); const sun = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+    const weekMin = log.filter(e => parseYmd(e.date) >= sun).reduce((a, e) => a + (+e.min || 0), 0);
+    document.getElementById('logWeek').textContent = weekMin;
+    // streak: consecutive days with a session, counting back from today (or yesterday if today isn't logged yet)
+    const days = new Set(log.map(e => e.date));
+    let streak = 0; const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!days.has(ymd(d))) d.setDate(d.getDate() - 1);
+    while (days.has(ymd(d))) { streak++; d.setDate(d.getDate() - 1); }
+    document.getElementById('logStreak').textContent = streak;
+    document.getElementById('logTotal').textContent = log.length;
+  }
+
+  document.getElementById('logDate').value = ymd(new Date());
+  document.getElementById('logForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const entry = {
+      t: Date.now(),
+      date: document.getElementById('logDate').value || ymd(new Date()),
+      type: document.getElementById('logType').value,
+      min: Math.max(1, Math.min(300, parseInt(document.getElementById('logMin').value, 10) || 30)),
+      hr: parseInt(document.getElementById('logHr').value, 10) || null,
+      note: document.getElementById('logNote').value.trim().slice(0, 80),
+    };
+    const ok = saveLog(loadLog().concat(entry));
+    document.getElementById('logNote').value = ''; document.getElementById('logHr').value = '';
+    renderLog();
+    if (!ok) document.getElementById('logSaveNote').textContent = 'Not saved: this browser blocks saving (e.g. private mode). Entries last until you close the page.';
+  });
+  renderLog();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
