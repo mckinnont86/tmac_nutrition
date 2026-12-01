@@ -240,8 +240,8 @@
       <div class="rule"><strong>7.5 hrs is your floor — not your target.</strong> Sleep cycles run ~90 minutes. 7.5 hrs (5 cycles) and 9 hrs (6 cycles) feel better than 8 hrs which cuts mid-cycle and leaves you groggy.</div>
       <div class="rule amber"><strong>Poor sleep works directly against the cut.</strong> Sleep deprivation raises cortisol (increases fat storage, breaks down muscle), spikes ghrelin (hunger hormone up ~24%), and drops willpower. You will be hungrier and make worse food choices on bad sleep nights — especially hard at 1,750 cal.</div>
       <div class="rule green"><strong>Growth hormone releases primarily in deep sleep.</strong> That's when your body actually repairs the muscle from lifting and the connective tissue stress from training. The work you put in is only as good as the sleep you get after it. Creatine and collagen both do more work during sleep — chronically short nights waste them.</div>
-      <div class="rule purple"><strong>Protect bedtime on early cardio days.</strong> If you're out the door at 6am, that means lights out by 10–10:30pm. Don't let late nights stack on top of early mornings — that's the fastest way to stall progress and increase injury risk on the half marathon plan.</div>
-      <div class="rule"><strong>Heavy training days (long cardio or cardio + lift):</strong> Prioritize 9 hrs. Your body needs the extra cycle. Non-negotiable during peak half marathon mileage weeks.</div>
+      <div class="rule purple"><strong>Protect bedtime on early cardio days.</strong> If you're out the door at 6am, that means lights out by 10–10:30pm. Don't let late nights stack on top of early mornings — that's the fastest way to stall progress and increase injury risk.</div>
+      <div class="rule"><strong>Lift days (Sunday and Wednesday):</strong> Prioritize 9 hrs. Your body needs the extra cycle to recover from lifting plus cardio.</div>
     </div>
   </section>
 
@@ -830,6 +830,7 @@
     ['startWeight', 'goalWeight', 'curWeight'].forEach(id => { if (document.activeElement !== $(id)) $(id).value = w[id] || ''; });
     const s = num(w.startWeight), g = num(w.goalWeight), c = num(w.curWeight);
     let pct = 0, msg = 'Enter your start, goal and current weight to see progress.';
+    $('toLose').textContent = '—';
     if (s && g && s !== g) {
       if (c) {
         pct = Math.max(0, Math.min(100, (s - c) / (s - g) * 100));

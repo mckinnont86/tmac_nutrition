@@ -14,7 +14,7 @@
   document.addEventListener('click', e => { if (navLinks.classList.contains('open') && !e.target.closest('nav')) setMenu(false); });
 
   // Active nav on scroll
-  const sections = document.querySelectorAll('section[id]');
+  const sections = document.querySelectorAll('section[id], .card[id]');   // cards with their own menu link too
   const links = document.querySelectorAll('.nav-links a[href^="#"]');   // in-page links only
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

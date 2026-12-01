@@ -151,7 +151,7 @@
     transition: 0.2s;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 920px) {
     .nav-links {
       display: none;
       position: absolute;
@@ -687,7 +687,7 @@
   .window-text { font-size: 0.78rem; }
 
   /* ── review fixes ── */
-  section { scroll-margin-top: 70px; }
+  section, #tracker, #daily, #lift2 { scroll-margin-top: 70px; }
   h2.section-title { margin-top: 0; }
   .food-detail + .food-detail { margin-top: 0.25rem; }
   .nav-toggle:focus-visible, .nav-links a:focus-visible, .tracker input:focus-visible, .tracker-link:focus-visible, .mp-scroll:focus-visible {
