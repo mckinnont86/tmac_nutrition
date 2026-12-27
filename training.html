@@ -51,6 +51,15 @@
   .lunge-pick { background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.35rem 0.5rem;
     font: inherit; font-size: 0.85rem; min-height: 36px; max-width: 100%; }
   .lunge-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Lift days: Gym / Home switch */
+  #lifts[data-kit="gym"] .home, #lifts[data-kit="home"] .gym { display: none; }
+  .kit-switch { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 0.9rem; }
+  .kit-switch button { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 1rem;
+    font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px; }
+  .kit-switch button[aria-pressed="true"] { background: rgba(201,149,44,0.15); border-color: var(--accent); color: var(--accent); }
+  .kit-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lift-main td:first-child { color: var(--text); font-weight: 600; }
+  .lift-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-right: 0.3rem; }
 </style>
 </head>
 <body>
@@ -62,7 +71,7 @@
       <a href="#week">This Week</a>
       <a href="#daily">Daily</a>
       <a href="#sessions">Sessions</a>
-      <a href="#lift2">Lift Day 2</a>
+      <a href="#lifts">Lift Days</a>
       <a href="#build">The Build</a>
       <a href="#guardrails">Guardrails</a>
     </div>
@@ -84,12 +93,12 @@
 <div class="hero" style="position:relative;z-index:1;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3rem 1.5rem 2rem;background:transparent;">
   <div class="hero-eyebrow">T-Mac · Training Plan · 2026</div>
   <h1>Fit at <span>40</span></h1>
-  <p class="hero-sub">30 minutes of cardio every day. Lift Sundays with Grady and Wednesdays on your own. Push-ups and core daily. No running. Built for the long haul, not a quick fix.</p>
+  <p class="hero-sub">30 minutes of cardio every day. Lift 30 minutes Monday to Friday, one main lift a day. Push-ups and core daily. No running. Built for the long haul, not a quick fix.</p>
   <div class="stats">
     <div class="stat"><div class="stat-val">30</div><div class="stat-label">Min / Day</div></div>
     <div class="stat"><div class="stat-val">7</div><div class="stat-label">Days / Week</div></div>
     <div class="stat"><div class="stat-val">2</div><div class="stat-label">Swim Days</div></div>
-    <div class="stat"><div class="stat-val">2</div><div class="stat-label">Lift Days</div></div>
+    <div class="stat"><div class="stat-val">5</div><div class="stat-label">Lift Days</div></div>
   </div>
 </div>
 
@@ -99,37 +108,37 @@
   <section id="week">
     <div class="section-label">The Rhythm</div>
     <h2 class="section-title">This Week</h2>
-    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1.25rem;line-height:1.6;">Every day is 30 minutes. What changes is how hard those 30 minutes are. Swim Monday and Friday, StairMaster on Saturday. Lift days are Sunday (with Grady) and Wednesday (on your own), three days apart so your body recovers in between.</p>
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1.25rem;line-height:1.6;">Every day is 30 minutes. What changes is how hard those 30 minutes are. Swim Monday and Friday, StairMaster on Saturday. Lift Monday to Friday for 30 minutes, one main lift a day, set up so the same muscles never work hard two days in a row. The weekend is cardio only.</p>
     <div class="week-grid" id="weekGrid">
-      <div class="day-card lift" data-day="0">
+      <div class="day-card" data-day="0">
         <div class="day-name">Sunday</div>
-        <div class="day-title">Lift with Grady + Walk</div>
-        <div class="day-body"><strong>30 min steady incline walk</strong> in the morning (fasted, like every day), then <strong>lift</strong> with Grady.</div>
+        <div class="day-title">Steady Walk</div>
+        <div class="day-body"><strong>30 min steady incline walk</strong> in the morning (fasted, like every day). No lifting: legs get ready for Monday's squat.</div>
       </div>
       <div class="day-card swim" data-day="1">
         <div class="day-name">Monday</div>
-        <div class="day-title">Swim</div>
-        <div class="day-body"><strong>30 min snorkel swim</strong>, easy continuous laps (count them). No pool today? Do <strong>30 min StairMaster</strong> instead.</div>
+        <div class="day-title">Swim + Squat</div>
+        <div class="day-body"><strong>30 min snorkel swim</strong>, easy continuous laps (count them). No pool today? Do a <strong>30 min easy walk</strong> instead (no StairMaster on leg days). Then <strong>lift: Squat day</strong> (30 min, see Lift Days).</div>
       </div>
-      <div class="day-card" data-day="2">
+      <div class="day-card lift" data-day="2">
         <div class="day-name">Tuesday</div>
-        <div class="day-title">Treadmill Intervals</div>
-        <div class="day-body"><strong>30 min incline intervals</strong> for this phase (see The Build).</div>
+        <div class="day-title">Intervals + Bench</div>
+        <div class="day-body"><strong>30 min incline intervals</strong> for this phase (see The Build), then <strong>lift: Bench day</strong> with diamond push-ups.</div>
       </div>
       <div class="day-card lift" data-day="3">
         <div class="day-name">Wednesday</div>
-        <div class="day-title">Your Lift + Easy Walk</div>
-        <div class="day-body"><strong>30 min easy walk</strong> in the morning (3.0 mph at 8–10%), then <strong>Lift Day 2</strong> on your own later (about 55–60 min, see below).</div>
+        <div class="day-title">Easy Walk + Back</div>
+        <div class="day-body"><strong>30 min easy walk</strong> in the morning (3.0 mph at 8–10%), then <strong>lift: Back day</strong> (explosive high pulls, then rows or pull-ups).</div>
       </div>
-      <div class="day-card easy" data-day="4">
+      <div class="day-card lift" data-day="4">
         <div class="day-name">Thursday</div>
-        <div class="day-title">Easy Walk</div>
-        <div class="day-body"><strong>30 min easy walk</strong>: 3.0 mph at 8–10% incline. The rest-and-recover day in the food plan, so keep it light.</div>
+        <div class="day-title">Easy Walk + Incline</div>
+        <div class="day-body"><strong>30 min easy walk</strong>: 3.0 mph at 8–10% incline, then <strong>lift: Incline bench day</strong> with diamond push-ups. Keep the walk easy: it's the lighter day in the food plan.</div>
       </div>
       <div class="day-card swim" data-day="5">
         <div class="day-name">Friday</div>
-        <div class="day-title">Swim</div>
-        <div class="day-body"><strong>30 min snorkel swim</strong>. Try to beat Monday's lap count. No pool today? Do <strong>30 min StairMaster</strong> instead.</div>
+        <div class="day-title">Swim + Deadlift</div>
+        <div class="day-body"><strong>30 min snorkel swim</strong>. Try to beat Monday's lap count. No pool today? Do a <strong>30 min easy walk</strong> instead (no StairMaster on leg days). Then <strong>lift: Deadlift day</strong>.</div>
       </div>
       <div class="day-card" data-day="6">
         <div class="day-name">Saturday</div>
@@ -139,7 +148,7 @@
     </div>
     <div class="card" id="daily" style="margin-top:0.75rem">
       <h3>Every day: 50 push-ups + 50 core</h3>
-      <p><strong>Push-ups:</strong> 50 total, split into sets you can do with good form, e.g. 5 × 10 spread through the day. Stop each set a couple of reps before your form breaks (hips sagging, elbows flaring). Too many at first? Do them with hands on a bench or counter, then lower the height over the weeks. On Wednesday, do them after the lift.</p>
+      <p><strong>Push-ups:</strong> 50 total, split into sets you can do with good form, e.g. 5 × 10 spread through the day. Stop each set a couple of reps before your form breaks (hips sagging, elbows flaring). Too many at first? Do them with hands on a bench or counter, then lower the height over the weeks. On lift days, do them after the lift. On Tuesday and Thursday the <strong>diamond push-ups</strong> in the lift count toward the 50.</p>
       <p style="margin-top:0.4rem"><strong>Core:</strong> 50 reps of crunches, dead bugs or bicycle crunches (rotate them), plus a 30–45 sec plank. These are easier on the lower back than 50 full sit-ups every day. Core work builds strength; the food plan and cardio are what take the belly fat off.</p>
     </div>
   </section>
@@ -168,12 +177,68 @@
       <h3>Snorkel swim</h3>
       <p>Continuous easy laps with the snorkel so breathing isn't the limit. Count laps in the 30 minutes and remember (or note) the number. That count is your progress marker in the pool. Easy on the joints, a good balance to the incline days.</p>
     </div>
-    <div class="card" id="lift2">
-      <h3>Lift Day 2 (Wednesday, on your own)</h3>
-      <p>Full body, about 55–60 minutes, to balance Sunday with Grady. Do 1–2 light warm-up sets before the squat and the bench press (the other lifts are warmed up by then). Pick weights you could lift 2 more times at the end of each set: hard, never to failure.</p>
-      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Swap / note</th></tr></thead><tbody>
-        <tr><td>Goblet squat</td><td>3 × 8–12</td><td>Leg press</td></tr>
-        <tr><td>Romanian deadlift (dumbbells)</td><td>3 × 8–12</td><td>Hip thrust or back extension</td></tr>
+    <div id="lifts" data-kit="gym">
+    <div class="card">
+      <h3>Lift Days (Monday to Friday, 30 minutes)</h3>
+      <p>One <strong>main lift</strong> a day, then 2–3 accessories. Squat Monday and deadlift Friday keep heavy leg days four days apart, with the weekend to recover. A back day sits between the two bench days, so your chest and shoulders always get 48 hours off. Traveling? Switch to <strong>Home / travel</strong>: the same plan with dumbbells (up to 50 lb), bands and a bench or chair.</p>
+      <div class="kit-switch" role="group" aria-label="Where are you lifting?">
+        <button type="button" data-kit="gym" aria-pressed="true">Gym</button>
+        <button type="button" data-kit="home" aria-pressed="false">Home / travel</button>
+      </div>
+      <table class="interval-table"><thead><tr><th>Minutes</th><th>What</th><th>How hard</th></tr></thead><tbody>
+        <tr><td>0–5</td><td>Warm-up: 2–3 lighter sets of the main lift, building up</td><td>Easy</td></tr>
+        <tr><td>5–17</td><td>Main lift, about 2 min rest between sets</td><td>RPE 7–8: 2–3 reps left in the tank</td></tr>
+        <tr><td>17–30</td><td>Accessories, two at a time back to back, 60 sec rest</td><td>RPE 8: hard, never to failure</td></tr>
+      </tbody></table>
+      <p><strong>How it progresses:</strong> when every set of the main lift hits the top of the rep range with good form, add the next small step of weight (about 5 lb) and start back at the bottom of the range. Eating 1,600 cal, holding your weights steady is a win; new records are a bonus. <span class="home"><strong>At home</strong>, once 50 lb gets easy: lower for a slow 3 count, pause at the bottom, add reps (up to 15–20), or switch to the one-leg or one-arm version.</span></p>
+      <p><strong>Cardio the same day:</strong> cardio stays first thing in the morning (fasted). If you lift right after it, the clear whey goes in between (see the <a href="index.html#mealplan" style="color:var(--accent)">Meal Plan</a>).</p>
+    </div>
+    <div class="card" id="lift-mon">
+      <h3>Monday · Squat</h3>
+      <p>Legs. The swim before it is easy, so your legs are fresh for this.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Notes</th></tr></thead><tbody>
+        <tr class="lift-main"><td><span class="lift-tag">Main</span><span class="gym">Barbell back squat (or front squat)</span><span class="home">Goblet squat (heaviest dumbbell)</span></td><td><span class="gym">3–4 × 5–8</span><span class="home">3–4 × 10–15</span></td><td><span class="gym">Safety pins set just below the bottom of your squat</span><span class="home">Hold the dumbbell at your chest; sit between your heels</span></td></tr>
+        <tr><td><span class="gym">Leg curl machine</span><span class="home">Single-leg dumbbell Romanian deadlift</span></td><td><span class="gym">3 × 10–15</span><span class="home">3 × 8–10 each leg</span></td><td><span class="gym">Slow on the way down</span><span class="home">Hold a counter for balance at first</span></td></tr>
+        <tr><td><span class="gym">Standing calf raise</span><span class="home">Single-leg calf raise on a step</span></td><td>3 × 12–15</td><td>Full stretch at the bottom, pause at the top</td></tr>
+        <tr><td><span class="gym">Back extension</span><span class="home">Glute bridge (dumbbell on hips)</span></td><td><span class="gym">2 × 12–15</span><span class="home">2 × 15</span></td><td>Squeeze at the top</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="lift-tue">
+      <h3>Tuesday · Bench</h3>
+      <p>Chest, shoulders and triceps, with back work to balance it. Diamond push-ups finish it.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Notes</th></tr></thead><tbody>
+        <tr class="lift-main"><td><span class="lift-tag">Main</span><span class="gym">Barbell bench press</span><span class="home">Dumbbell bench press (or floor press with no bench)</span></td><td><span class="gym">3–4 × 5–8</span><span class="home">3–4 × 8–12</span></td><td><span class="gym">Spotter or safety arms</span><span class="home">Floor press: lie on the floor, elbows touch down each rep</span></td></tr>
+        <tr><td><span class="gym">Seated cable row</span><span class="home">One-arm dumbbell row</span></td><td><span class="gym">3 × 10–12</span><span class="home">3 × 10–12 each side</span></td><td>Pull to your hip, squeeze 1 sec</td></tr>
+        <tr><td>Diamond push-ups</td><td>3 sets, stop 2 reps before form breaks</td><td>Hands together under your chest (thumbs and index fingers make a diamond), elbows close to your sides. Too hard? Hands on a bench. Counts toward your daily 50.</td></tr>
+        <tr><td><span class="gym">Rear delt fly (cable or machine)</span><span class="home">Band pull-apart</span></td><td><span class="gym">2 × 15</span><span class="home">2 × 20</span></td><td>Light; for the backs of the shoulders</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="lift-wed">
+      <h3>Wednesday · Back (power + pull)</h3>
+      <p>Explosive high pulls first while you are fresh, then the main pull. No pressing today.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Notes</th></tr></thead><tbody>
+        <tr><td><span class="gym">Hang high pull (barbell)</span><span class="home">Hang high pull (one dumbbell, both hands, or one arm at a time)</span></td><td><span class="gym">4–5 × 3</span><span class="home">4–5 × 3 (each arm if one-arm)</span></td><td>Light and fast: start with the empty bar or a 25–35 lb dumbbell. Bar starts just above the knees; drive with your hips like a jump and let it float to mid-chest. Elbows no higher than your shoulders. Stop a set when the reps slow down. Skip if your shoulders or lower back ache.</td></tr>
+        <tr class="lift-main"><td><span class="lift-tag">Main</span><span class="gym">Barbell row or pull-ups (assisted or weighted)</span><span class="home">One-arm dumbbell row (heavy), or pull-ups if there is a bar</span></td><td><span class="gym">3–4 × 5–8</span><span class="home">3–4 × 8–12 each side</span></td><td>RPE 7–8, no swinging</td></tr>
+        <tr><td><span class="gym">Lat pulldown</span><span class="home">Band lat pulldown (band anchored high, e.g. in a door)</span></td><td><span class="gym">3 × 10–12</span><span class="home">3 × 15</span></td><td>Pull elbows down to your sides</td></tr>
+        <tr><td><span class="gym">Hammer curl or cable curl</span><span class="home">Dumbbell hammer curl</span></td><td>2 × 12</td><td></td></tr>
+        <tr><td><span class="gym">Face pull (cable)</span><span class="home">Band face pull</span></td><td>2 × 15</td><td>Light; pull toward your forehead, elbows high</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="lift-thu">
+      <h3>Thursday · Incline Bench</h3>
+      <p>Upper chest and shoulders. Diamond push-ups again to finish.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Notes</th></tr></thead><tbody>
+        <tr class="lift-main"><td><span class="lift-tag">Main</span><span class="gym">Incline barbell bench (or incline dumbbells)</span><span class="home">Incline dumbbell press (bench propped up, or feet-up push-ups if there is no bench)</span></td><td><span class="gym">3–4 × 6–10</span><span class="home">3–4 × 8–12</span></td><td>Bench at 30–45°; lower to the upper chest under control</td></tr>
+        <tr><td><span class="gym">Chest-supported row machine or cable row</span><span class="home">Band row (band around a post or door)</span></td><td><span class="gym">3 × 10–12</span><span class="home">3 × 15</span></td><td>Squeeze the shoulder blades together</td></tr>
+        <tr><td>Dumbbell lateral raise</td><td>3 × 12–15</td><td>Light; for the side of the shoulder that bench misses</td></tr>
+        <tr><td>Diamond push-ups</td><td>2 sets, stop 2 reps before form breaks</td><td>Last thing today. Counts toward your daily 50.</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card" id="lift-fri">
+      <h3>Friday · Deadlift</h3>
+      <p>Hips, hamstrings and back. The whole weekend to recover after it.</p>
+      <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th><th>Notes</th></tr></thead><tbody>
+        <tr class="lift-main"><td><span class="lift-tag">Main</span><span class="gym">Trap bar deadlift</span><span class="home">Dumbbell Romanian deadlift (two dumbbells)</span></td><td><span class="gym">3–4 × 4–6</span><span class="home">3–4 × 8–12</span></td><td><span class="gym">Stand tall in the middle of the bar; push the floor away</span><span class="home">Hips back, slight knee bend, dumbbells slide down the legs; 3-sec lowering once 50 lb is easy</span></td></tr>
         <tr><td><label for="lungePick" class="lunge-label">Lunges</label>
           <select id="lungePick" class="lunge-pick">
             <option value="reverse">Reverse</option>
@@ -181,20 +246,18 @@
             <option value="split">Split squat</option>
             <option value="stepup">Step-up</option>
             <option value="lateral">Side lunge</option>
-          </select></td><td>3 × 8–10 each leg</td><td id="lungeTip">Easiest on the knees; best place to start.</td></tr>
-        <tr><td>Dumbbell bench press</td><td>3 × 8–12</td><td>Push-ups or machine chest press</td></tr>
-        <tr><td>One-arm dumbbell row</td><td>3 × 10–12 each side</td><td>Lat pulldown or seated cable row</td></tr>
-        <tr><td>Seated dumbbell shoulder press</td><td>2 × 8–12</td><td>Machine shoulder press</td></tr>
-        <tr><td>Farmer carry</td><td>3 × 40 yards</td><td>Plank 3 × 30–45 sec</td></tr>
+          </select></td><td>3 × 8–10 each leg</td><td><span id="lungeTip">Easiest on the knees; best place to start.</span></td></tr>
+        <tr><td><span class="gym">Farmer carry</span><span class="home">Farmer carry (dumbbells)</span></td><td>3 × 40 yards</td><td>Tall posture, slow steps</td></tr>
+        <tr><td><span class="gym">Plank or cable crunch</span><span class="home">Plank or dead bug</span></td><td>2 sets</td><td>On top of your daily core, keep it short</td></tr>
       </tbody></table>
-      <p><strong>How it progresses:</strong> when you hit the top of the rep range on every set with good form, go up the next small step in weight (about 5 lb) next week and start back at the bottom of the range. Same plan every week; only the weights move. That's how it builds over months without beating up your joints.</p>
+    </div>
     </div>
     <div class="card">
       <h3>Beating treadmill boredom</h3>
       <ul>
         <li>Save a show or podcast for the treadmill only, so you look forward to it.</li>
         <li>Change something every few minutes (intervals and the ladder do this for you).</li>
-        <li>Rotate: swap a treadmill day for the StairMaster or the hill ladder when it feels stale.</li>
+        <li>Rotate: swap a treadmill day for the StairMaster or the hill ladder when it feels stale (never on Monday or Friday, your leg days).</li>
       </ul>
     </div>
   </section>
@@ -266,6 +329,8 @@
       <div class="rule"><strong>Calves and Achilles first.</strong> Daily 12%+ incline loads the calves hard. Always warm up at a lower incline, and stretch calves after. Tightness that lasts into the next morning means use the easy-day settings until it clears.</div>
       <div class="rule amber"><strong>Pain is a stop sign.</strong> Sharp or joint pain (knee, hip, back, shin) means stop that session and swap to a swim or an easy flat walk. Get anything that lasts more than a week checked.</div>
       <div class="rule green"><strong>Easy days stay easy.</strong> Thursday and the steady walks should feel controlled. The work happens on interval and ladder days; recovery happens on the others.</div>
+      <div class="rule"><strong>No StairMaster on leg days.</strong> Monday (squat) and Friday (deadlift) are swim days. No pool? Do an easy 30 min walk, not the StairMaster. It works the same muscles your squat and deadlift need and costs you reps on your heaviest days. Keep the StairMaster to Saturday (or Tuesday to Thursday if you swap a treadmill day).</div>
+      <div class="rule"><strong>Lifting on a deficit.</strong> If your main lifts drop two sessions in a row, sleep gets worse, joints ache (not muscles), or you dread the session: drop Thursday's lift for a week, or add 150–200 cal on Monday and Friday. Pressing pain in a shoulder means skip the high pulls and diamond push-ups until it settles.</div>
       <div class="rule purple"><strong>Fuel and water.</strong> Cardio timing and the pre-cardio drink are in the <a href="index.html#mealplan" style="color:var(--accent)">Meal Plan</a>; water targets are under <a href="index.html#recovery" style="color:var(--accent)">Recovery</a>.</div>
     </div>
   </section>
@@ -304,7 +369,18 @@
   });
   try { const saved = document.getElementById(localStorage.getItem('tmactrain.phase')); if (saved) selectTab(saved); } catch (e) {}
 
-  // Lunge version for Wednesday (your pick is remembered in this browser)
+  // Gym / Home switch for the lift days (remembered in this browser)
+  const lifts = document.getElementById('lifts');
+  const kitButtons = [...document.querySelectorAll('.kit-switch button')];
+  function setKit(k) {
+    lifts.dataset.kit = k;
+    kitButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kit === k)));
+    try { localStorage.setItem('tmactrain.kit', k); } catch (e) {}
+  }
+  kitButtons.forEach(b => b.addEventListener('click', () => setKit(b.dataset.kit)));
+  try { const k = localStorage.getItem('tmactrain.kit'); if (k === 'gym' || k === 'home') setKit(k); } catch (e) {}
+
+  // Lunge version for Friday (your pick is remembered in this browser)
   const LUNGE_TIPS = {
     reverse: 'Easiest on the knees; best place to start.',
     walking: 'Needs some floor space; adds balance work.',
