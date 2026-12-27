@@ -52,7 +52,21 @@
     font: inherit; font-size: 0.85rem; min-height: 36px; max-width: 100%; }
   .lunge-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* Lift days: Gym / Home switch */
-  #lifts[data-kit="gym"] .home, #lifts[data-kit="home"] .gym { display: none; }
+  body[data-kit="gym"] .home, body[data-kit="home"] .gym { display: none; }
+  .day-lifts { margin-top: 0.7rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
+  .day-lifts summary { cursor: pointer; color: var(--amber); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; list-style: none; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0; }
+  .day-lifts summary::-webkit-details-marker { display: none; }
+  .day-lifts summary::after { content: '\25BE'; }
+  .day-lifts[open] summary::after { content: '\25B4'; }
+  .day-lifts summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .mini-lifts { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.4rem; }
+  .mini-lifts td { padding: 0.35rem 0.2rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); }
+  .mini-lifts td:last-child { text-align: right; padding-left: 0.5rem; width: 6.5rem; }
+  .mini-lifts tr.lift-main td:first-child { color: var(--text); font-weight: 600; }
+  .mini-lifts .lift-tag { display: block; margin: 0 0 0.1rem; font-size: 0.62rem; }
+  .day-lifts .kit-switch { margin: 0.5rem 0 0.2rem; }
+  .day-lifts .kit-switch button { padding: 0.3rem 0.75rem; font-size: 0.75rem; }
+  .day-lifts .more { display: inline-block; margin-top: 0.45rem; font-size: 0.78rem; color: var(--accent); }
   .kit-switch { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0 0 0.9rem; }
   .kit-switch button { background: var(--bg3); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 1rem;
     font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; min-height: 40px; }
@@ -62,7 +76,7 @@
   .lift-tag { display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-right: 0.3rem; }
 </style>
 </head>
-<body>
+<body data-kit="gym">
 <nav aria-label="Sections">
   <div class="nav-inner">
     <div class="nav-logo">T-Mac Training 2026</div>
@@ -220,7 +234,7 @@
       <table class="interval-table"><thead><tr><th>Exercise</th><th>Sets × reps</th></tr></thead><tbody>
         <tr class="lift-main"><td><span class="lift-tag">1 · Main</span><span class="gym">Barbell bench press</span><span class="home">Dumbbell bench press (or floor press with no bench)</span></td><td><span class="gym">5 × 5</span><span class="home">5 × 10–12</span></td></tr>
         <tr><td><span class="lift-tag">2 · Second</span><span class="gym">Seated cable row (close grip, pull to your belly)</span><span class="home">One-arm dumbbell row</span></td><td><span class="gym">3 × 8–10</span><span class="home">3 × 8–10 each side</span></td></tr>
-        <tr><td><span class="lift-tag">3A · Superset</span>Diamond push-ups</td><td>3 sets, stop 2 reps before form breaks</td></tr>
+        <tr><td><span class="lift-tag">3A · Superset</span>Diamond push-ups</td><td>3 × max (stop 2 short)</td></tr>
         <tr><td><span class="lift-tag">3B · Superset</span><span class="gym">Straight-arm cable pulldown</span><span class="home">Band straight-arm pulldown</span></td><td>3 × 12–15</td></tr>
         <tr><td><span class="lift-tag">4 · Core</span><a href="#core-finisher" style="color:var(--accent)">Core finisher</a></td><td>2 rounds</td></tr>
       </tbody></table>
@@ -412,11 +426,39 @@
   });
   try { const saved = document.getElementById(localStorage.getItem('tmactrain.phase')); if (saved) selectTab(saved); } catch (e) {}
 
+  // Lift dropdowns on the week cards (copied from the Lift Days cards, so they always match)
+  const LIFT_CARD = { 1: 'lift-mon', 2: 'lift-tue', 3: 'lift-wed', 4: 'lift-thu', 5: 'lift-fri' };
+  Object.entries(LIFT_CARD).forEach(([day, id]) => {
+    const card = document.querySelector(`.day-card[data-day="${day}"]`);
+    const src = document.querySelector(`#${id} tbody`);
+    if (!card || !src) return;
+    const d = document.createElement('details');
+    d.className = 'day-lifts';
+    d.innerHTML = '<summary>Show lifts</summary>'
+      + '<div class="kit-switch" role="group" aria-label="Where are you lifting?"><button type="button" data-kit="gym" aria-pressed="true">Gym</button><button type="button" data-kit="home" aria-pressed="false">Home / travel</button></div>';
+    const t = document.createElement('table');
+    t.className = 'mini-lifts';
+    const body = src.cloneNode(true);
+    body.querySelectorAll('select').forEach(sel => {
+      const cell = sel.closest('td');
+      cell.querySelectorAll('label, select').forEach(n => n.remove());
+      cell.insertAdjacentHTML('beforeend', 'Lunges: <span class="lunge-name"></span>');
+    });
+    body.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    t.appendChild(body);
+    d.appendChild(t);
+    d.insertAdjacentHTML('beforeend', `<a class="more" href="#${id}">Full details →</a>`);
+    d.addEventListener('toggle', () => { d.querySelector('summary').textContent = d.open ? 'Hide lifts' : 'Show lifts'; });
+    if (Number(day) === today) d.open = true;
+    card.appendChild(d);
+  });
+
   // Gym / Home switch for the lift days (remembered in this browser)
   const lifts = document.getElementById('lifts');
   const kitButtons = [...document.querySelectorAll('.kit-switch button')];
   function setKit(k) {
     lifts.dataset.kit = k;
+    document.body.dataset.kit = k;
     kitButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kit === k)));
     try { localStorage.setItem('tmactrain.kit', k); } catch (e) {}
   }
@@ -433,7 +475,7 @@
   };
   const lunge = document.getElementById('lungePick');
   try { const v = localStorage.getItem('tmactrain.lunge'); if (v && LUNGE_TIPS[v]) lunge.value = v; } catch (e) {}
-  const showLunge = () => { const t = document.getElementById('lungeTip'); if (t) t.textContent = LUNGE_TIPS[lunge.value]; };
+  const showLunge = () => { const t = document.getElementById('lungeTip'); if (t) t.textContent = LUNGE_TIPS[lunge.value]; const name = lunge.options[lunge.selectedIndex].text; document.querySelectorAll('.lunge-name').forEach(n => { n.textContent = name; }); };
   lunge.addEventListener('change', () => { try { localStorage.setItem('tmactrain.lunge', lunge.value); } catch (e) {} showLunge(); });
   showLunge();
 </script>
